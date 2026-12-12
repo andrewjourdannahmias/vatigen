@@ -2,7 +2,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import json
-import re
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -16,8 +15,12 @@ class Page(HTMLParser):
         self.ids = set()
         self.anchors = []
         self.canonical = []
+        self.scripts = []
+        self._script_parts = None
 
     def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self._script_parts = []
         attrs = dict(attrs)
         if "id" in attrs:
             assert attrs["id"] not in self.ids, f"Duplicate ID: {attrs['id']}"
@@ -29,6 +32,21 @@ class Page(HTMLParser):
         for attr in ("src", "href"):
             assert not attrs.get(attr, "").startswith("http:"), "Insecure resource URL"
 
+    def handle_data(self, data):
+        if self._script_parts is not None:
+            self._script_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._script_parts is not None:
+            self.scripts.append("".join(self._script_parts))
+            self._script_parts = None
+
+
+# Match browser-tolerated script endings without parsing HTML with a regexp.
+for closing_tag in ("</script>", "</script >", "</ScRiPt>", '</script ignored="yes">'):
+    fixture = Page()
+    fixture.feed('<script>const value = "<tag>&amp;";' + closing_tag + '<p>outside</p>')
+    assert fixture.scripts == ['const value = "<tag>&amp;";'], "Script extraction failed"
 
 html = (ROOT / "index.html").read_text()
 page = Page()
@@ -46,7 +64,7 @@ assert 'href="/"' in fallback and 'content="noindex"' in fallback
 for name in ("README.md", "SECURITY.md", "CONTRIBUTING.md"):
     assert (ROOT / name).is_file(), f"Missing {name}"
 
-scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, re.S | re.I)
+scripts = page.scripts
 assert scripts, "Missing application script"
 for script in scripts:
     with tempfile.TemporaryDirectory() as directory:
