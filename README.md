@@ -11,7 +11,6 @@ VATIGEN is an independent, unregistered business concept. It is not affiliated w
 | `index.html` | Page content, styles, illustrative dataset, and client-side demos |
 | `CNAME` | GitHub Pages custom domain: `vatigen.com` |
 | `.nojekyll` | Publish static files without Jekyll processing |
-| `404.html` | Missing-page response with a link home |
 | `robots.txt` and `sitemap.xml` | Crawler guidance and canonical homepage |
 | `SECURITY.md` | Supported version and private vulnerability reporting |
 | `CONTRIBUTING.md` | Change and verification guidance |
@@ -42,7 +41,7 @@ Before publishing, also check desktop and mobile layouts, navigation, search and
 
 GitHub Pages publishes the root of `main` at https://vatigen.com/. A push to `main` triggers deployment; confirm its success in [Actions](https://github.com/andrewjourdan/vatigen/actions). Enforce HTTPS is enabled in Settings → Pages.
 
-When changing the domain, keep `CNAME`, the canonical and social URLs in `index.html`, `robots.txt`, and `sitemap.xml` consistent. Add new public standalone pages to the sitemap; section anchors are not separate pages. The custom 404 is a real missing-page response, not a redirect that conceals broken URLs.
+When changing the domain, keep `CNAME`, the canonical and social URLs in `index.html`, `robots.txt`, and `sitemap.xml` consistent. Add new public standalone pages to the sitemap; section anchors are not separate pages.
 
 ## Data and security
 

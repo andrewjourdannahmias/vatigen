@@ -59,8 +59,6 @@ assert "Sitemap: https://vatigen.com/sitemap.xml" in (ROOT / "robots.txt").read_
 tree = ET.parse(ROOT / "sitemap.xml")
 urls = [el.text for el in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
 assert urls == ["https://vatigen.com/"], "Sitemap mismatch"
-fallback = (ROOT / "404.html").read_text()
-assert 'href="/"' in fallback and 'content="noindex"' in fallback
 for name in ("README.md", "SECURITY.md", "CONTRIBUTING.md"):
     assert (ROOT / name).is_file(), f"Missing {name}"
 
