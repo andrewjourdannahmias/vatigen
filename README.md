@@ -39,7 +39,7 @@ Before publishing, also check desktop and mobile layouts, navigation, search and
 
 ## Deployment
 
-GitHub Pages publishes the root of `main` at https://vatigen.com/. A push to `main` triggers deployment; confirm its success in [Actions](https://github.com/andrewjourdan/vatigen/actions). Enforce HTTPS is enabled in Settings → Pages.
+GitHub Pages publishes the root of `main` at https://vatigen.com/. A push to `main` triggers deployment; confirm its success in [Actions](https://github.com/andrewjourdannahmias/vatigen/actions). Enforce HTTPS is enabled in Settings → Pages.
 
 When changing the domain, keep `CNAME`, the canonical and social URLs in `index.html`, `robots.txt`, and `sitemap.xml` consistent. Add new public standalone pages to the sitemap; section anchors are not separate pages.
 

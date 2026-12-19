@@ -6,7 +6,7 @@ Security fixes apply to the latest version on `main` and the current deployment 
 
 ## Report a vulnerability
 
-Use [GitHub's private vulnerability reporting form](https://github.com/andrewjourdan/vatigen/security/advisories/new). Do not publish vulnerability details or sensitive information in public issues. If the private form is unavailable, wait until a private reporting channel is available rather than posting exploit details publicly.
+Use [GitHub's private vulnerability reporting form](https://github.com/andrewjourdannahmias/vatigen/security/advisories/new). Do not publish vulnerability details or sensitive information in public issues. If the private form is unavailable, wait until a private reporting channel is available rather than posting exploit details publicly.
 
 Include the affected URL or file, steps to reproduce, expected and observed behavior, and potential impact. Use synthetic examples and remove personal information, credentials, and genetic data from screenshots or attachments.
 
