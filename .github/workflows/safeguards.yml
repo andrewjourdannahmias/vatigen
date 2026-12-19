@@ -1,0 +1,23 @@
+name: Repository safeguards
+on: [pull_request, push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reject ignored files and check for credentials
+        run: |
+          if git ls-files -ci --exclude-per-directory=.gitignore | grep .; then
+            echo 'Remove ignored files from the index before merging.'
+            exit 1
+          fi
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o scan.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  scan.tar.gz' | sha256sum -c -
+          tar -xzf scan.tar.gz gitleaks
+          ./gitleaks dir --redact --no-banner "$GITHUB_WORKSPACE"

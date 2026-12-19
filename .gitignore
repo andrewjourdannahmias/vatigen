@@ -1,6 +1,27 @@
-.DS_Store
-__pycache__/
-*.py[cod]
+# Credentials and private material
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+[Pp]rivate/
+[Ii]nternal/
+[Bb]usiness-[Pp]lans/
+[Ff]inancials/
+[Cc]onfidential/
+*_business_plan.md
+*_private.md
+
+# Local files
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*.log
+node_modules/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
