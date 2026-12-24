@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import re
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -56,6 +57,13 @@ assert all(not a or a in page.ids for a in page.anchors), "Broken section link"
 assert (ROOT / "CNAME").read_text().strip() == "vatigen.com", "Custom domain mismatch"
 assert (ROOT / ".nojekyll").exists(), "Missing static publishing marker"
 assert "Sitemap: https://vatigen.com/sitemap.xml" in (ROOT / "robots.txt").read_text()
+# Fonts are self-hosted so visitors' IP addresses are not sent to Google Fonts.
+assert "fonts.googleapis.com" not in html and "fonts.gstatic.com" not in html, "Load fonts from fonts/, not Google Fonts"
+assert 'href="fonts/fonts.css"' in html, "Missing self-hosted fonts stylesheet"
+font_css = ROOT / "fonts" / "fonts.css"
+font_files = re.findall(r"url\('([^']+)'\)", font_css.read_text())
+assert font_files and all((font_css.parent / f).is_file() for f in font_files), "fonts/fonts.css points to a missing font file"
+assert re.search(r"^\s*cp -r --parents fonts _site/$", (ROOT / ".github/workflows/publish-pages.yml").read_text(), re.M), "publish-pages.yml must publish the fonts folder"
 tree = ET.parse(ROOT / "sitemap.xml")
 urls = [el.text for el in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
 assert urls == ["https://vatigen.com/"], "Sitemap mismatch"
@@ -103,4 +111,4 @@ vm.runInContext('renderShelf();', context);
 assert.equal(cards.length, 0, 'Search filtering failed');
 '''.replace("RENDERER", json.dumps(renderer))
 subprocess.run(["node", "-e", test], check=True)
-print("Passed: publishing files, canonical URL, section links, JavaScript syntax, input safety, search filtering")
+print("Passed: publishing files, canonical URL, section links, self-hosted fonts, JavaScript syntax, input safety, search filtering")
