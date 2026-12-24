@@ -9,4 +9,4 @@ Open a focused pull request describing the change and how it was verified. Use I
 
 Preserve the site's concept disclaimer and clearly distinguish illustrative sequences, telemetry, and estimates from real data. Do not commit personal genetic data, medical data, credentials, or private keys. Treat all visitor input as untrusted and render it safely as text.
 
-Keep workflow permissions minimal and pin external actions to full commit SHAs. Review Dependabot changes before merging. After a change reaches `main`, verify the GitHub Pages deployment and relevant live URLs.
+Keep workflow permissions minimal and pin external actions to full commit SHAs. Review Dependabot changes before merging. After a change reaches `main`, verify the GitHub Pages deployment, update the separate copy that serves the live site, and check the relevant live URLs.
