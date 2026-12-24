@@ -16,9 +16,9 @@ Reports are reviewed as maintainer availability permits. No response deadline or
 
 This is a static concept website with client-side demonstrations. It has no application account system, server-side submission endpoint, or application database. The illustrative codices, sequences, telemetry, and payload estimates do not represent an operational genetic archive or biobank.
 
-The Scriptorium demo processes input in the current browser tab and keeps newly generated codices in memory until the page is reloaded. Do not enter real genetic, medical, or other sensitive personal data. Google Fonts is an external dependency and receives browser requests when the page loads.
+The Scriptorium demo processes input in the current browser tab and keeps newly generated codices in memory until the page is reloaded. Do not enter real genetic, medical, or other sensitive personal data. Fonts are self-hosted in `fonts/`; the page sends no requests to Google.
 
-Report issues in this repository's code and site configuration here. Report vulnerabilities in GitHub, Cloudflare, or Google Fonts to those providers. Test only resources you own or are authorized to test, without disrupting service or accessing another person's information.
+Report issues in this repository's code and site configuration here. Report vulnerabilities in GitHub or Cloudflare to those providers. Test only resources you own or are authorized to test, without disrupting service or accessing another person's information.
 
 ## Maintainer guidance
 

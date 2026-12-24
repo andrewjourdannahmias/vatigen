@@ -27,7 +27,7 @@ No build step or package installation is required. With Python 3 installed:
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. Stop the server with Ctrl+C. Google Fonts requires a network connection; fallback fonts remain available offline.
+Open http://localhost:8000. Stop the server with Ctrl+C. Fonts are served from `fonts/`, so the preview works offline.
 
 With Python 3 and Node.js installed, run:
 
@@ -45,7 +45,7 @@ When changing the domain, keep `CNAME`, the canonical and social URLs in `index.
 
 ## Data and security
 
-The demos run in the browser. Generated codices are held in memory and disappear on reload. There is no application database, account system, or server-side submission endpoint. Do not enter real genetic, medical, or sensitive personal data. Google Fonts is loaded from Google's servers; hosting providers may maintain their own access logs.
+The demos run in the browser. Generated codices are held in memory and disappear on reload. There is no application database, account system, or server-side submission endpoint. Do not enter real genetic, medical, or sensitive personal data. Fonts (Cinzel, Cormorant Garamond and JetBrains Mono, SIL Open Font License 1.1, license texts in `fonts/licenses/`) are self-hosted, so no requests go to Google; hosting providers may maintain their own access logs.
 
 Cloudflare is configured for Full (strict) SSL, HTTPS redirects, TLS 1.2 minimum, automatic HTTPS rewrites, HTTP/3, encrypted Client Hello, and one-day HSTS with `nosniff`. HSTS subdomain coverage and preload are disabled. DNSSEC is active through the matching DS record at Squarespace. These settings live outside this repository and must be checked separately from a successful Pages build.
 
