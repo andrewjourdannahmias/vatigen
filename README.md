@@ -55,4 +55,8 @@ Secret scanning, push protection, private vulnerability reporting, Dependabot al
 
 ## Contributions and rights
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance guidance and [SECURITY.md](SECURITY.md) for private reporting. No open-source license is granted by this repository. This is protected by intellectual property rights.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance guidance and [SECURITY.md](SECURITY.md) for private reporting. No open-source license is granted by this repository.
+
+## Protecting unpublished work
+
+See the [rights notice](LICENSE) for reuse and attribution terms. Keep unpublished plans, pricing, partner negotiations and other confidential details out of website files, commit history, issues and pull requests. Use access-controlled storage and agree on confidentiality terms before sharing sensitive details. A copyright notice does not make public information confidential.
