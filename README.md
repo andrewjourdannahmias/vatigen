@@ -47,7 +47,7 @@ When changing the domain, keep `CNAME`, the canonical and social URLs in `index.
 
 The demos run in the browser. Generated codices are held in memory and disappear on reload. There is no application database, account system, or server-side submission endpoint. Do not enter real genetic, medical, or sensitive personal data. Fonts (Cinzel, Cormorant Garamond and JetBrains Mono, SIL Open Font License 1.1, license texts in `fonts/licenses/`) are self-hosted, so no requests go to Google; hosting providers may maintain their own access logs.
 
-Cloudflare is configured for Full (strict) SSL, HTTPS redirects, TLS 1.2 minimum, automatic HTTPS rewrites, HTTP/3, encrypted Client Hello, and one-day HSTS with `nosniff`. HSTS subdomain coverage and preload are disabled. DNSSEC is active through the matching DS record at Squarespace. These settings live outside this repository and must be checked separately from a successful Pages build.
+Cloudflare is configured for Full (strict) SSL, HTTPS redirects, TLS 1.2 minimum, automatic HTTPS rewrites, HTTP/3, encrypted Client Hello, and one-day HSTS with `nosniff`. HSTS subdomain coverage and preload are disabled. DNSSEC is managed through Cloudflare Registrar and Cloudflare DNS. DNSSEC status and DS record publication should be verified through Cloudflare. These settings live outside this repository and must be checked separately from a successful Pages build.
 
 GitHub Pages does not apply a `_headers` file. Configure HTTP response headers such as `X-Content-Type-Options` at Cloudflare. Do not copy another site's restrictive Content Security Policy unchanged: this site currently contains inline styles and JavaScript that such a policy could block.
 
